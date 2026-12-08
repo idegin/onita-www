@@ -50,6 +50,31 @@ export const siteConfig = {
 
   twitterHandle: "@onitaapp",
 
+  developer: {
+    name: "iDegin Technologies",
+    legalName: "iDegin Technologies Ltd",
+    url: "https://idegin.com",
+    email: "hello@idegin.com",
+    twitterHandle: "@idegin_tech",
+    socials: {
+      x: "https://x.com/idegin_tech",
+    },
+  },
+
+  founder: {
+    name: "Emeka Ifeora",
+    givenName: "Emeka",
+    familyName: "Ifeora",
+    alternateNames: ["Chukwuemeka Ifeora", "Ifeora Emeka"],
+    jobTitle: "Founder & CEO, iDegin Technologies",
+    profilePath: "/team/ifeora-emeka",
+    twitterHandle: "@ifeora_emeka",
+    socials: {
+      x: "https://x.com/ifeora_emeka",
+      linkedin: "https://www.linkedin.com/in/chukwuemeka-ifeora/",
+    },
+  },
+
   aiModels: ["Claude", "GPT", "Gemini", "Llama"],
 
 } as const;

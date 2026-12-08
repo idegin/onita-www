@@ -7,6 +7,7 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { siteConfig } from "@/lib/site-config";
 import {
   organizationSchema,
+  developerSchema,
   websiteSchema,
   softwareApplicationSchema,
   jsonLd,
@@ -47,11 +48,20 @@ export const metadata: Metadata = {
     "client operations software",
     "AI work management for teams",
     "business process automation",
+    "Onita AI by iDegin Technologies",
+    "iDegin Technologies",
+    "Emeka Ifeora",
   ],
-  authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
-  creator: siteConfig.legalName,
-  publisher: siteConfig.legalName,
-  alternates: { canonical: "/" },
+  authors: [
+    { name: siteConfig.developer.name, url: siteConfig.developer.url },
+    { name: siteConfig.founder.name, url: siteConfig.founder.socials.linkedin },
+  ],
+  creator: siteConfig.developer.name,
+  publisher: siteConfig.developer.legalName,
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": [{ url: "/llms.txt", title: "LLM summary" }, { url: "/humans.txt", title: "Humans" }] },
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -95,6 +105,7 @@ export default function RootLayout({
     >
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationSchema)} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(developerSchema)} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteSchema)} />
         <script
           type="application/ld+json"

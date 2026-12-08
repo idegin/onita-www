@@ -74,6 +74,17 @@ export function SiteFooter() {
             <p className="text-sm text-white/50">
               © {year} {siteConfig.legalName}. All rights reserved.
             </p>
+            <p className="text-sm text-white/50">
+              Developed by{" "}
+              <a
+                href={siteConfig.developer.url}
+                target="_blank"
+                rel="noopener"
+                className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                {siteConfig.developer.name}
+              </a>
+            </p>
             <ManageCookiesButton />
           </div>
           <ul className="flex items-center gap-2">

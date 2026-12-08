@@ -26,6 +26,40 @@ const onitaFeatureList = [
   "Integrations with Gmail, Outlook, Google Workspace, Zoho, WhatsApp, Zoom, Microsoft Teams, Paystack & Flutterwave",
 ];
 
+const developerId = `${siteConfig.developer.url}/#organization`;
+const founderId = `${siteConfig.url}${siteConfig.founder.profilePath}/#person`;
+
+const founderReference = {
+  "@type": "Person",
+  "@id": founderId,
+  name: siteConfig.founder.name,
+  givenName: siteConfig.founder.givenName,
+  familyName: siteConfig.founder.familyName,
+  alternateName: siteConfig.founder.alternateNames,
+  jobTitle: siteConfig.founder.jobTitle,
+  url: abs(siteConfig.founder.profilePath),
+  sameAs: Object.values(siteConfig.founder.socials),
+};
+
+export const developerSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": developerId,
+  name: siteConfig.developer.name,
+  legalName: siteConfig.developer.legalName,
+  url: siteConfig.developer.url,
+  email: siteConfig.developer.email,
+  founder: founderReference,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: siteConfig.address.city,
+    addressCountry: siteConfig.address.countryCode,
+  },
+  sameAs: Object.values(siteConfig.developer.socials),
+  subOrganization: { "@id": `${siteConfig.url}/#organization` },
+  owns: { "@id": `${siteConfig.url}/#software` },
+};
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -60,6 +94,8 @@ export const organizationSchema = {
     },
   ],
   sameAs: Object.values(siteConfig.socials),
+  founder: founderReference,
+  parentOrganization: { "@id": developerId, "@type": "Organization", name: siteConfig.developer.name, url: siteConfig.developer.url },
 };
 
 export const websiteSchema = {
@@ -76,9 +112,13 @@ export const websiteSchema = {
 export const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": `${siteConfig.url}/#software`,
   name: siteConfig.name,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "AI Work Management Platform",
+  creator: { "@id": developerId, "@type": "Organization", name: siteConfig.developer.name, url: siteConfig.developer.url },
+  author: { "@id": developerId },
+  copyrightHolder: { "@id": developerId },
   operatingSystem: "Web",
   description: siteConfig.description,
   url: siteConfig.url,
@@ -163,17 +203,22 @@ export function personSchema(person: {
   description: string;
   sameAs: string[];
   image?: string;
+  alternateName?: readonly string[];
 }) {
+  const isFounder = `/team/${person.slug}` === siteConfig.founder.profilePath;
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${siteConfig.url}/team/${person.slug}/#person`,
     name: person.name,
+    ...(isFounder ? { alternateName: siteConfig.founder.alternateNames, givenName: siteConfig.founder.givenName, familyName: siteConfig.founder.familyName } : {}),
     jobTitle: person.role,
     description: person.description,
     url: abs(`/team/${person.slug}`),
     ...(person.image ? { image: abs(person.image) } : {}),
-    worksFor: { "@id": `${siteConfig.url}/#organization` },
+    worksFor: isFounder
+      ? [{ "@id": `${siteConfig.url}/#organization` }, { "@id": developerId, "@type": "Organization", name: siteConfig.developer.name, url: siteConfig.developer.url }]
+      : { "@id": `${siteConfig.url}/#organization` },
     sameAs: person.sameAs,
   };
 }

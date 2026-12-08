@@ -38,7 +38,7 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [
   {
     slug: "ifeora-emeka",
-    name: "Ifeora Emeka",
+    name: "Emeka Ifeora",
     role: "Founder & CEO",
     group: "Leadership",
     accent: "brand",
@@ -46,15 +46,15 @@ export const teamMembers: TeamMember[] = [
     image: "/team/ifeora-emeka.png",
     location: "Lagos, Nigeria",
     tagline: "Building the AI productivity platform so teams of all sizes get more done with AI.",
-    metaTitle: "Ifeora Emeka — Founder & CEO of Onita",
+    metaTitle: "Emeka Ifeora — Founder & CEO of Onita and iDegin Technologies",
     metaDescription:
-      "Meet Ifeora Emeka, Founder & CEO of Onita — the AI Productivity Platform. He leads the team that sets up and runs Onita for individuals and teams of all sizes.",
+      "Meet Emeka Ifeora, Founder & CEO of iDegin Technologies, the company that developed Onita — the AI Productivity Platform. He leads the team that sets up and runs Onita for individuals and teams of all sizes.",
     summary:
-      "Ifeora Emeka is the Founder and CEO of Onita. He started the company on a simple belief: individuals and teams shouldn't have to choose between ambition and the hours in a day. Today he leads the team that sets up and runs Onita for people and companies of every size.",
+      "Emeka Ifeora is the Founder and CEO of Onita and of iDegin Technologies, the company that developed it. He started the company on a simple belief: individuals and teams shouldn't have to choose between ambition and the hours in a day. Today he leads the team that sets up and runs Onita for people and companies of every size.",
     bio: [
-      "Ifeora founded Onita to close the gap between what small teams are asked to deliver and the number of people they can actually hire. He watched capable teams drown in repetitive work spread across ten disconnected tools — and became convinced the answer wasn't another app, but a suite of AI products that could carry the busywork and let people do the work only people can do.",
+      "Emeka founded Onita to close the gap between what small teams are asked to deliver and the number of people they can actually hire. He watched capable teams drown in repetitive work spread across ten disconnected tools — and became convinced the answer wasn't another app, but a suite of AI products that could carry the busywork and let people do the work only people can do.",
       "As CEO he sets the product direction, keeps the company honest about being a fully managed service rather than a self-serve tool, and works closely with early customers to configure the AI products around how each business actually operates.",
-      "Ifeora is Founder & CEO of iDegin Technologies (idegin.com), the parent company of Onita AI. Before founding iDegin he spent four years at Sheruta NG, an early-stage startup where he helped build and ship the product before leaving in 2023 to start his own company. That experience — watching a lean team try to operate across too many disconnected tools — became the founding insight behind Onita.",
+      "Emeka is Founder & CEO of iDegin Technologies (idegin.com), the company that developed and runs Onita AI. Before founding iDegin he spent four years at Sheruta NG, an early-stage startup where he helped build and ship the product before leaving in 2023 to start his own company. That experience — watching a lean team try to operate across too many disconnected tools — became the founding insight behind Onita.",
     ],
     focus: [
       {
@@ -81,7 +81,7 @@ export const teamMembers: TeamMember[] = [
     highlights: [
       { value: "2024", label: "founded Onita" },
       { value: "4 years", label: "at Sheruta NG" },
-      { value: "iDegin", label: "parent company" },
+      { value: "iDegin", label: "developed Onita" },
     ],
     socials: [
       {
@@ -91,8 +91,8 @@ export const teamMembers: TeamMember[] = [
       },
       {
         label: "LinkedIn",
-        href: "https://ng.linkedin.com/in/ifeora-emeka",
-        handle: "ifeora-emeka",
+        href: "https://www.linkedin.com/in/chukwuemeka-ifeora/",
+        handle: "chukwuemeka-ifeora",
       },
       {
         label: "Instagram",

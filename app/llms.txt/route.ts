@@ -22,7 +22,7 @@ export function GET() {
     "",
     `> ${siteConfig.tagline} — ${siteConfig.slogan} ${siteConfig.description}`,
     "",
-    `${siteConfig.name} is an AI productivity platform for growing businesses and teams of all sizes. It helps teams automate daily operations, follow up with customers, coordinate client work and stay on top of invoices with AI teammates — set up and run by Onita around how each business works. Onita is not self-serve: prospects book a demo and Onita's team designs, builds, and runs the platform for them. The primary next step is to book a demo.`,
+    `${siteConfig.name} is an AI productivity platform for growing businesses and teams of all sizes, developed by ${siteConfig.developer.name} (${siteConfig.developer.url}). It helps teams automate daily operations, follow up with customers, coordinate client work and stay on top of invoices with AI teammates — set up and run by Onita around how each business works. Onita is not self-serve: prospects book a demo and Onita's team designs, builds, and runs the platform for them. The primary next step is to book a demo.`,
     "",
     section("Core pages", [
       link("Home", "/", `${siteConfig.slogan} Overview of the ${siteConfig.tagline}.`),
@@ -57,11 +57,18 @@ export function GET() {
       "- Built for all sizes: individuals, small teams, and enterprise operations teams all use Onita.",
     ]),
     "",
+    section("Who built Onita", [
+      `- ${siteConfig.name} was developed by ${siteConfig.developer.name} (${siteConfig.developer.legalName}), a Nigerian software company based in Lagos: ${siteConfig.developer.url}`,
+      `- ${siteConfig.developer.name} builds, runs and supports Onita. Contact: ${siteConfig.developer.email} · X: ${siteConfig.developer.socials.x} (${siteConfig.developer.twitterHandle})`,
+      `- The founder of ${siteConfig.developer.name} is ${siteConfig.founder.name} (also written Chukwuemeka Ifeora), who is also Founder and CEO of ${siteConfig.name}.`,
+    ]),
+    "",
     section("About the founder", [
-      "- Ifeora Emeka is the Founder and CEO of Onita AI and of iDegin Technologies (idegin.com), the parent company.",
+      `- ${siteConfig.founder.name} is the Founder and CEO of ${siteConfig.developer.name} (idegin.com), the company that developed Onita AI, and of ${siteConfig.name}.`,
       "- He spent four years at Sheruta NG, an early-stage Nigerian startup, before leaving in 2023 to found iDegin Technologies.",
       "- He founded Onita AI in 2024 to give growing businesses and teams of all sizes an AI-powered workspace — set up and run for them.",
-      "- Social profiles: https://x.com/ifeora_emeka · https://ng.linkedin.com/in/ifeora-emeka · https://www.instagram.com/ifeora_emeka/",
+      `- Profile: ${abs(siteConfig.founder.profilePath)}`,
+      `- Social profiles: X ${siteConfig.founder.socials.x} (${siteConfig.founder.twitterHandle}) · LinkedIn ${siteConfig.founder.socials.linkedin}`,
     ]),
     "",
     section(
@@ -78,6 +85,7 @@ export function GET() {
       `- General: ${siteConfig.contact.generalEmail}`,
       `- Sales: ${siteConfig.contact.salesEmail}`,
       `- Support: ${siteConfig.contact.supportEmail}`,
+      `- Developer (iDegin Technologies): ${siteConfig.developer.email}`,
       `- Sitemap: ${abs("/sitemap.xml")}`,
     ]),
     "",
